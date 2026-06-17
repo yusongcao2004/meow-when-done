@@ -45,18 +45,34 @@ Add this to the `Stop` hooks in `~/.claude/settings.json`:
 }
 ```
 
-## Make your own meow pack
+## Make your own pack — from your own video 🎬
 
-The clips here were cut from a single cat-meow video. To build your own pack from any video with multiple meows:
+Got a video full of *your* cat's meows? Turn it into a pack with the included
+**[`cat-meow-extractor/`](cat-meow-extractor/)** tool. It finds each meow by spectral analysis
+(not just silence), keeps the *complete* call (lead-in + tail), and exports one MP3 per meow —
+plus a marked spectrogram and a `segments.txt` you can hand-correct.
 
-1. Take a video/audio file containing several meows.
-2. Split it into individual clips at each meow (by silence, or by hand-picked timestamps), e.g. with `ffmpeg`:
-   ```bash
-   ffmpeg -i source.mp4 -ss 00:00:01.45 -to 00:00:03.25 -vn -acodec libmp3lame -b:a 192k meow-02.mp3
-   ```
-3. Drop the resulting `*.mp3` files into `~/.meow-when-done/sounds/` — the player picks them up automatically, no restart needed.
+```bash
+# needs: ffmpeg, python3, numpy, scipy   (Pillow optional, for the spectrogram)
+python3 cat-meow-extractor/scripts/extract_cat_meows.py my-cat-video.mp4 --out my_meows
+```
 
-(Any short `.mp3` works — swap in dog barks, airhorns, or your own voice.)
+Then drop the resulting `*.mp3` into your sounds folder — the player picks them up automatically,
+no restart needed:
+
+```bash
+cp my_meows/*.mp3 ~/.meow-when-done/sounds/
+```
+
+Useful flags: `--threshold` (lower = catch fainter meows), `--pad` (lead-in/tail seconds),
+`--join-gap` (merge calls split by short pauses), `--segments corrected.tsv` (export exact
+hand-picked timestamps), `--normalize` (even out loudness). See
+[`cat-meow-extractor/SKILL.md`](cat-meow-extractor/SKILL.md) for the full guide.
+
+> It's also packaged as a **Codex skill** (`$cat-meow-extractor`) — drop the folder into your
+> Codex skills and ask it to "extract complete cat meows from this video."
+
+(Not just cats — any short `.mp3` works. Swap in dog barks, airhorns, or your own voice.)
 
 ## Cross-platform playback
 

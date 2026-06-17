@@ -57,6 +57,12 @@
   <p class="muted">Tap any cat. 30 clips, ~49 seconds total, all CC0 (public domain).</p>
   <div class="grid" id="grid"></div>
 
+  <h2>Bring your own meows 🎬</h2>
+  <p>Got a video full of <em>your</em> cat? The included <a href="https://github.com/yusongcao2004/meow-when-done/tree/main/cat-meow-extractor">cat-meow-extractor</a> finds each meow by spectral analysis, keeps the complete call, and exports one MP3 per meow — run it locally on any video:</p>
+  <pre>python3 cat-meow-extractor/scripts/extract_cat_meows.py my-cat-video.mp4 --out my_meows
+cp my_meows/*.mp3 ~/.meow-when-done/sounds/</pre>
+  <p class="muted">Needs ffmpeg + python3 + numpy + scipy. Also packaged as a Codex skill. New files are picked up automatically — no restart. (Any short clip works: dog barks, airhorns, your own voice.)</p>
+
   <footer>
     30 random cat meows · <a href="https://github.com/yusongcao2004/meow-when-done">GitHub</a> ·
     code MIT, sounds CC0 · made for people who like a little dopamine when the build passes 🐾

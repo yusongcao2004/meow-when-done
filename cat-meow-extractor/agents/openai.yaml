@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cat Meow Extractor"
+  short_description: "Extract complete cat meows from media"
+  default_prompt: "Use $cat-meow-extractor to extract complete cat meows from this video into MP3 files."
