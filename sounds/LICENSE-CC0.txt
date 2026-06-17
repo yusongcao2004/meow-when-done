@@ -1,0 +1,11 @@
+CC0 1.0 Universal — Public Domain Dedication
+
+The cat-meow audio clips in this folder (meow-*.mp3) are dedicated to the
+public domain under Creative Commons CC0 1.0.
+
+To the extent possible under law, the author(s) have waived all copyright and
+related or neighboring rights to these audio files. You can copy, modify,
+distribute, and use them, even for commercial purposes, all without asking
+permission. No attribution required.
+
+Full text: https://creativecommons.org/publicdomain/zero/1.0/

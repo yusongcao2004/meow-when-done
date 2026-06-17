@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🐱 meow-when-done — make your AI agent meow</title>
+<meta name="description" content="Play a random cat meow every time your AI coding agent finishes a task. 30 free clips, one-line install for Claude Code." />
+<style>
+  :root { --bg:#fbf7f0; --card:#fff; --ink:#2b2622; --muted:#7c7269; --accent:#e0863f; --accent-d:#b8643f; --line:#ece3d6; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#1a1714; --card:#241f1b; --ink:#f0e9e0; --muted:#a99e92; --accent:#e0863f; --accent-d:#f0a05f; --line:#352e27; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 20px 80px; }
+  h1 { font-size:2.6rem; margin:.2em 0 .1em; }
+  .tag { font-size:1.15rem; color:var(--muted); margin:0 0 1.6em; }
+  .cmd { display:flex; gap:8px; align-items:stretch; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:1em 0; }
+  .cmd code { flex:1; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92rem; overflow-x:auto; white-space:nowrap; padding:6px 4px; color:var(--ink); }
+  button { font:inherit; cursor:pointer; border:none; border-radius:10px; }
+  .btn { background:var(--accent); color:#fff; padding:10px 16px; font-weight:600; transition:transform .08s, background .15s; }
+  .btn:hover { background:var(--accent-d); }
+  .btn:active { transform:scale(.96); }
+  .btn.ghost { background:transparent; color:var(--accent-d); border:1.5px solid var(--accent); }
+  .row { display:flex; gap:12px; flex-wrap:wrap; margin:1.4em 0 2em; }
+  .big { font-size:1.05rem; padding:14px 22px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:10px; margin:1em 0 0; }
+  .meow { aspect-ratio:1; background:var(--card); border:1px solid var(--line); border-radius:14px; font-size:1.5rem; display:flex; align-items:center; justify-content:center; transition:transform .08s, background .15s; }
+  .meow:hover { background:var(--accent); }
+  .meow.playing { background:var(--accent); transform:scale(1.08); }
+  .meow small { position:absolute; }
+  h2 { font-size:1.3rem; margin:2em 0 .4em; }
+  p,li { color:var(--ink); }
+  a { color:var(--accent-d); }
+  .muted { color:var(--muted); font-size:.92rem; }
+  footer { margin-top:3em; padding-top:1.5em; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; font-size:.88rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🐱 meow-when-done</h1>
+  <p class="tag">Make your AI coding agent <strong>meow</strong> every time it finishes a task.</p>
+
+  <div class="row">
+    <button class="btn big" id="random">▶ Play a random meow</button>
+    <a href="meows.zip" download><button class="btn ghost big">⬇ Download all 30</button></a>
+  </div>
+
+  <h2>Install for Claude Code</h2>
+  <div class="cmd">
+    <code id="install">curl -fsSL https://raw.githubusercontent.com/yusongcao2004/meow-when-done/main/install.sh | bash</code>
+    <button class="btn" id="copy">Copy</button>
+  </div>
+  <p class="muted">Then restart Claude Code. Works on macOS &amp; Linux. Other agents: point your "on finish" hook at the player script — see the <a href="https://github.com/yusongcao2004/meow-when-done">README</a>.</p>
+
+  <h2>Hear them all</h2>
+  <p class="muted">Tap any cat. 30 clips, ~49 seconds total, all CC0 (public domain).</p>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    30 random cat meows · <a href="https://github.com/yusongcao2004/meow-when-done">GitHub</a> ·
+    code MIT, sounds CC0 · made for people who like a little dopamine when the build passes 🐾
+  </footer>
+</div>
+
+<script>
+  const N = 30;
+  const pad = n => String(n).padStart(2, "0");
+  const src = n => `sounds/meow-${pad(n)}.mp3`;
+  let current = null;
+
+  function play(n, el) {
+    if (current) current.pause();
+    const a = new Audio(src(n));
+    current = a;
+    document.querySelectorAll(".meow.playing").forEach(e => e.classList.remove("playing"));
+    if (el) { el.classList.add("playing"); a.addEventListener("ended", () => el.classList.remove("playing")); }
+    a.play().catch(() => {});
+  }
+
+  const grid = document.getElementById("grid");
+  for (let i = 1; i <= N; i++) {
+    const b = document.createElement("button");
+    b.className = "meow";
+    b.textContent = "🐱";
+    b.title = `meow ${pad(i)}`;
+    b.addEventListener("click", () => play(i, b));
+    grid.appendChild(b);
+  }
+
+  document.getElementById("random").addEventListener("click", () => {
+    const n = 1 + Math.floor(Math.random() * N);
+    const el = grid.children[n - 1];
+    play(n, el);
+  });
+
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("install").textContent);
+      e.target.textContent = "Copied!";
+      setTimeout(() => (e.target.textContent = "Copy"), 1500);
+    } catch (_) {}
+  });
+</script>
+</body>
+</html>
