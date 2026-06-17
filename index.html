@@ -44,6 +44,7 @@
     <button class="btn big" id="random">▶ Play a random meow</button>
     <a href="meows.zip" download><button class="btn ghost big">⬇ Download all 30</button></a>
   </div>
+  <p id="status" class="muted" aria-live="polite" style="min-height:1.4em; margin:-.6em 0 1.4em;">Tap a button to hear a meow 🐾 (make sure your sound is on)</p>
 
   <h2>Install for Claude Code</h2>
   <div class="cmd">
@@ -67,14 +68,19 @@
   const pad = n => String(n).padStart(2, "0");
   const src = n => `sounds/meow-${pad(n)}.mp3`;
   let current = null;
+  const status = document.getElementById("status");
 
   function play(n, el) {
-    if (current) current.pause();
+    if (current) { try { current.pause(); } catch (_) {} }
     const a = new Audio(src(n));
     current = a;
     document.querySelectorAll(".meow.playing").forEach(e => e.classList.remove("playing"));
     if (el) { el.classList.add("playing"); a.addEventListener("ended", () => el.classList.remove("playing")); }
-    a.play().catch(() => {});
+    if (status) status.textContent = "🔊 playing meow " + pad(n) + "…";
+    a.addEventListener("error", () => { if (status) status.textContent = "⚠️ meow " + pad(n) + " failed to load — try again."; });
+    a.play()
+      .then(() => { if (status) status.textContent = "🔊 meow " + pad(n) + " — if you hear nothing, check your volume / unmute the tab."; })
+      .catch(err => { if (status) status.textContent = "⚠️ couldn't play (" + err.name + "). Tap again, or check tab mute / volume."; });
   }
 
   const grid = document.getElementById("grid");
