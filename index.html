@@ -1,71 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>🐱 meow-when-done — make your AI agent meow</title>
-<meta name="description" content="Play a random cat meow every time your AI coding agent finishes a task. 30 free clips, one-line install for Claude Code." />
+<title>老吴！做好了！哈！ — 让 AI 编程助手喵一声</title>
+<meta name="description" content="每次 AI 编程助手干完活，就随机播放一声猫叫。30 个免费猫叫片段，Claude Code 一行命令安装。" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<meta property="og:title" content="老吴！做好了！哈！" />
+<meta property="og:description" content="每次 AI 编程助手干完活，就随机喵一声。30 个免费猫叫 + 一行命令安装。" />
+<meta property="og:image" content="https://yusongcao2004.github.io/meow-when-done/cat.png" />
+<meta property="og:type" content="website" />
 <style>
   :root { --bg:#fbf7f0; --card:#fff; --ink:#2b2622; --muted:#7c7269; --accent:#e0863f; --accent-d:#b8643f; --line:#ece3d6; }
   @media (prefers-color-scheme: dark){ :root{ --bg:#1a1714; --card:#241f1b; --ink:#f0e9e0; --muted:#a99e92; --accent:#e0863f; --accent-d:#f0a05f; --line:#352e27; } }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
-  .wrap { max-width:760px; margin:0 auto; padding:48px 20px 80px; }
-  h1 { font-size:2.6rem; margin:.2em 0 .1em; }
-  .tag { font-size:1.15rem; color:var(--muted); margin:0 0 1.6em; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Roboto,sans-serif; line-height:1.7; }
+  .wrap { max-width:760px; margin:0 auto; padding:44px 20px 80px; }
+  .hero { display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin:.4em 0 1.6em; }
+  .hero img { width:148px; height:148px; object-fit:cover; border-radius:18px; background:#fff; border:1px solid var(--line); flex:none; }
+  h1 { font-size:2.2rem; margin:0 0 .15em; line-height:1.2; }
+  .tag { font-size:1.12rem; color:var(--muted); margin:0; }
   .cmd { display:flex; gap:8px; align-items:stretch; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:1em 0; }
-  .cmd code { flex:1; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92rem; overflow-x:auto; white-space:nowrap; padding:6px 4px; color:var(--ink); }
+  .cmd code { flex:1; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9rem; overflow-x:auto; white-space:nowrap; padding:6px 4px; color:var(--ink); }
   button { font:inherit; cursor:pointer; border:none; border-radius:10px; }
   .btn { background:var(--accent); color:#fff; padding:10px 16px; font-weight:600; transition:transform .08s, background .15s; }
   .btn:hover { background:var(--accent-d); }
   .btn:active { transform:scale(.96); }
   .btn.ghost { background:transparent; color:var(--accent-d); border:1.5px solid var(--accent); }
-  .row { display:flex; gap:12px; flex-wrap:wrap; margin:1.4em 0 2em; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; margin:1.2em 0 .6em; }
   .big { font-size:1.05rem; padding:14px 22px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:10px; margin:1em 0 0; }
-  .meow { aspect-ratio:1; background:var(--card); border:1px solid var(--line); border-radius:14px; font-size:1.5rem; display:flex; align-items:center; justify-content:center; transition:transform .08s, background .15s; }
-  .meow:hover { background:var(--accent); }
-  .meow.playing { background:var(--accent); transform:scale(1.08); }
-  .meow small { position:absolute; }
+  .meow { aspect-ratio:1; padding:0; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:14px; transition:transform .08s, box-shadow .15s; }
+  .meow img { width:100%; height:100%; object-fit:cover; display:block; }
+  .meow:hover { transform:scale(1.05); }
+  .meow.playing { box-shadow:0 0 0 3px var(--accent); transform:scale(1.08); }
   h2 { font-size:1.3rem; margin:2em 0 .4em; }
-  p,li { color:var(--ink); }
   a { color:var(--accent-d); }
   .muted { color:var(--muted); font-size:.92rem; }
   footer { margin-top:3em; padding-top:1.5em; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
-  pre { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; font-size:.88rem; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; font-size:.86rem; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🐱 meow-when-done</h1>
-  <p class="tag">Make your AI coding agent <strong>meow</strong> every time it finishes a task.</p>
+  <div class="hero">
+    <img src="cat.png" alt="老吴的橘猫" />
+    <div>
+      <h1>老吴！做好了！哈！</h1>
+      <p class="tag">每次 AI 编程助手干完活，就随机喵一声 🐾</p>
+    </div>
+  </div>
 
   <div class="row">
-    <button class="btn big" id="random">▶ Play a random meow</button>
-    <a href="meows.zip" download><button class="btn ghost big">⬇ Download all 30</button></a>
+    <button class="btn big" id="random">▶ 随机喵一个</button>
+    <a href="meows.zip" download><button class="btn ghost big">⬇ 打包下载 30 个</button></a>
   </div>
-  <p id="status" class="muted" aria-live="polite" style="min-height:1.4em; margin:-.6em 0 1.4em;">Tap a button to hear a meow 🐾 (make sure your sound is on)</p>
+  <p id="status" class="muted" aria-live="polite" style="min-height:1.4em; margin:.2em 0 1.6em;">点上面按钮听喵叫 🐾（记得打开声音）</p>
 
-  <h2>Install for Claude Code</h2>
+  <h2>给 Claude Code 安装</h2>
   <div class="cmd">
     <code id="install">curl -fsSL https://raw.githubusercontent.com/yusongcao2004/meow-when-done/main/install.sh | bash</code>
-    <button class="btn" id="copy">Copy</button>
+    <button class="btn" id="copy">复制</button>
   </div>
-  <p class="muted">Then restart Claude Code. Works on macOS &amp; Linux. Other agents: point your "on finish" hook at the player script — see the <a href="https://github.com/yusongcao2004/meow-when-done">README</a>.</p>
+  <p class="muted">装完<strong>重启 Claude Code</strong>。支持 macOS 和 Linux。其它 agent（Codex / Cursor / Gemini 等）：把它们的"完成"钩子指向播放脚本即可，见 <a href="https://github.com/yusongcao2004/meow-when-done">README</a>。</p>
 
-  <h2>Hear them all</h2>
-  <p class="muted">Tap any cat. 30 clips, ~49 seconds total, all CC0 (public domain).</p>
+  <h2>听听全部 30 个</h2>
+  <p class="muted">点任意一只猫。30 段，合计约 49 秒，全部 CC0（公共领域，随便用）。</p>
   <div class="grid" id="grid"></div>
 
-  <h2>Bring your own meows 🎬</h2>
-  <p>Got a video full of <em>your</em> cat? The included <a href="https://github.com/yusongcao2004/meow-when-done/tree/main/cat-meow-extractor">cat-meow-extractor</a> finds each meow by spectral analysis, keeps the complete call, and exports one MP3 per meow — run it locally on any video:</p>
-  <pre>python3 cat-meow-extractor/scripts/extract_cat_meows.py my-cat-video.mp4 --out my_meows
+  <h2>用自己的视频做喵叫包 🎬</h2>
+  <p>有一段全是<em>自家猫</em>的视频？仓库自带的 <a href="https://github.com/yusongcao2004/meow-when-done/tree/main/cat-meow-extractor">cat-meow-extractor</a> 能用频谱分析找出每一声喵、保留完整的"喵～"尾音，逐段导出 MP3。本地跑：</p>
+  <pre>python3 cat-meow-extractor/scripts/extract_cat_meows.py 你的猫视频.mp4 --out my_meows
 cp my_meows/*.mp3 ~/.meow-when-done/sounds/</pre>
-  <p class="muted">Needs ffmpeg + python3 + numpy + scipy. Also packaged as a Codex skill. New files are picked up automatically — no restart. (Any short clip works: dog barks, airhorns, your own voice.)</p>
+  <p class="muted">需要 ffmpeg + python3 + numpy + scipy；同时也是个 Codex skill。新文件会自动生效，无需重启。（不止猫——任何短音频都行：狗叫、汽笛、你自己的声音。）</p>
 
   <footer>
-    30 random cat meows · <a href="https://github.com/yusongcao2004/meow-when-done">GitHub</a> ·
-    code MIT, sounds CC0 · made for people who like a little dopamine when the build passes 🐾
+    30 段随机猫叫 · <a href="https://github.com/yusongcao2004/meow-when-done">GitHub</a> ·
+    代码 MIT、音频 CC0 · 献给"构建通过时想要一点多巴胺"的你 🐾
   </footer>
 </div>
 
@@ -82,34 +93,36 @@ cp my_meows/*.mp3 ~/.meow-when-done/sounds/</pre>
     current = a;
     document.querySelectorAll(".meow.playing").forEach(e => e.classList.remove("playing"));
     if (el) { el.classList.add("playing"); a.addEventListener("ended", () => el.classList.remove("playing")); }
-    if (status) status.textContent = "🔊 playing meow " + pad(n) + "…";
-    a.addEventListener("error", () => { if (status) status.textContent = "⚠️ meow " + pad(n) + " failed to load — try again."; });
+    if (status) status.textContent = "🔊 正在播放 第 " + pad(n) + " 声…";
+    a.addEventListener("error", () => { if (status) status.textContent = "⚠️ 第 " + pad(n) + " 声加载失败，再试一次。"; });
     a.play()
-      .then(() => { if (status) status.textContent = "🔊 meow " + pad(n) + " — if you hear nothing, check your volume / unmute the tab."; })
-      .catch(err => { if (status) status.textContent = "⚠️ couldn't play (" + err.name + "). Tap again, or check tab mute / volume."; });
+      .then(() => { if (status) status.textContent = "🔊 第 " + pad(n) + " 声 —— 要是没声音，检查下音量 / 标签页是否静音。"; })
+      .catch(err => { if (status) status.textContent = "⚠️ 没能播放（" + err.name + "）。再点一次，或检查标签页静音 / 音量。"; });
   }
 
   const grid = document.getElementById("grid");
   for (let i = 1; i <= N; i++) {
     const b = document.createElement("button");
     b.className = "meow";
-    b.textContent = "🐱";
-    b.title = `meow ${pad(i)}`;
+    b.title = "第 " + pad(i) + " 声";
+    const img = document.createElement("img");
+    img.src = "cat.png";
+    img.alt = "";
+    b.appendChild(img);
     b.addEventListener("click", () => play(i, b));
     grid.appendChild(b);
   }
 
   document.getElementById("random").addEventListener("click", () => {
     const n = 1 + Math.floor(Math.random() * N);
-    const el = grid.children[n - 1];
-    play(n, el);
+    play(n, grid.children[n - 1]);
   });
 
   document.getElementById("copy").addEventListener("click", async (e) => {
     try {
       await navigator.clipboard.writeText(document.getElementById("install").textContent);
-      e.target.textContent = "Copied!";
-      setTimeout(() => (e.target.textContent = "Copy"), 1500);
+      e.target.textContent = "已复制！";
+      setTimeout(() => (e.target.textContent = "复制"), 1500);
     } catch (_) {}
   });
 </script>
