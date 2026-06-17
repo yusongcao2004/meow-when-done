@@ -26,6 +26,20 @@ echo "→ installing player script..."
 curl -fsSL "$REPO_RAW/scripts/play-random-meow.sh" -o "$PLAYER"
 chmod +x "$PLAYER"
 
+# 2b) completion overlay (optional eye-candy: pops the cat on screen — best-effort)
+echo "→ installing completion overlay..."
+curl -fsSL "$REPO_RAW/celebrate.png"        -o "$MEOW_HOME/celebrate.png" || true
+curl -fsSL "$REPO_RAW/scripts/celebrate.py" -o "$MEOW_HOME/celebrate.py"  || true
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 -c "import PIL, tkinter" >/dev/null 2>&1; then
+    if python3 -m pip install --user --quiet Pillow >/dev/null 2>&1; then
+      echo "  installed Pillow for the overlay"
+    else
+      echo "  (overlay needs python3 + Tk + Pillow — skipping; the meow sound still works)"
+    fi
+  fi
+fi
+
 # 3) Claude Code Stop hook (merged, idempotent — won't touch your other hooks)
 if command -v python3 >/dev/null 2>&1; then
   mkdir -p "$HOME/.claude"
@@ -56,9 +70,10 @@ fi
 
 cat <<EOF
 
-✅ Done! Your agent will now meow when it finishes a task.
+✅ Done! When your agent finishes: a random meow 🔊 + the cat pops up on screen 🐱
    • Test now:        "$PLAYER"
    • Claude Code:     restart your session so the hook loads
+   • Overlay:         best-effort, needs python3 + Tk + Pillow (sound works regardless)
    • Other agents:    point your "on finish" hook at the player script above
    • Uninstall:       curl -fsSL $REPO_RAW/uninstall.sh | bash
 EOF

@@ -25,6 +25,10 @@ The installer:
 
 Claude Code fires a [`Stop` hook](https://code.claude.com/docs/en/hooks) every time the agent finishes responding. The hook runs the player script, which picks a random `*.mp3` from the sounds folder and plays it (detached, non-blocking). No daemon, no dependencies beyond a system audio player.
 
+## Bonus: on-screen cat popup 🐱
+
+When it finishes, the cat also pops up in the centre of your screen — appears at 2×, snaps down to 1× (0.17s), holds (0.67s), then grows back to 2× while fading out (1s). This part is **best-effort**: it needs `python3` with Tk and Pillow, and silently skips if they're missing (the meow still plays). The installer drops in `celebrate.png` + `celebrate.py` and tries to set Pillow up for you. Tune the size/timing in `celebrate.py` (`BASE`, `ENTER_MS`, `HOLD_MS`, `EXIT_MS`), or swap `celebrate.png` for your own image.
+
 ## Other agents (Codex, Cursor, Gemini CLI, …)
 
 The mechanism is agent-agnostic: **run `~/.meow-when-done/play-random-meow.sh` on your agent's "finished" event.** Wire it into whatever on-completion / notification hook your tool exposes. The script is self-contained and cross-platform.
