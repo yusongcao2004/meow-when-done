@@ -1,5 +1,7 @@
 # meow-when-done
 
+English · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md)
+
 Make your AI coding agent meow when it finishes.
 
 Every time your agent (Claude Code, Codex, Cursor, …) finishes a task, it plays a random cat meow. 30 short clips, picked at random, so it never gets old.
